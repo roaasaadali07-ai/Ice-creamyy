@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELLUNE | آيس كريم وكرواسون</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #120e0c;
+      --surface: #1b1512;
+      --card: #221a16;
+      --gold: #d4b483;
+      --gold-soft: #efe3cf;
+      --text: #faf6f0;
+      --muted: #b8aba0;
+      --line: rgba(212, 180, 131, 0.24);
+      --wa: #1ea853;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Tajawal', sans-serif;
+      padding-bottom: 90px;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(18, 14, 12, 0.94);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-family: 'Amiri', serif;
+      font-size: 26px;
+      letter-spacing: 2px;
+      color: var(--gold-soft);
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .logo span {
+      display: block;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0;
+      color: var(--muted);
+    }
+    .cart-btn {
+      background: var(--gold);
+      color: #18120e;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .tabs {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 16px 12px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--gold-soft);
+      color: #1a130f;
+      border-color: var(--gold-soft);
+    }
+
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 16px; }
+
+    .hero {
+      background: linear-gradient(135deg, #1b1512, #2e2019);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 28px 20px;
+      margin-bottom: 22px;
+    }
+    .hero small { color: var(--gold); font-weight: 700; font-size: 12px; display: block; margin-bottom: 8px; }
+    .hero h1 { font-family: 'Amiri', serif; font-size: 32px; line-height: 1.2; margin-bottom: 8px; color: var(--gold-soft); }
+    .hero p { color: var(--muted); font-size: 14px; line-height: 1.7; max-width: 540px; }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 18px 0 12px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
+    }
+    .sec-head h2 { font-family: 'Amiri', serif; font-size: 25px; color: var(--gold-soft); }
+    .sec-head span { font-size: 12px; color: var(--muted); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .thumb {
+      height: 135px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      text-align: center;
+      padding: 12px;
+    }
+    .thumb strong {
+      font-family: 'Amiri', serif;
+      font-size: 26px;
+      color: var(--gold-soft);
+      margin-bottom: 2px;
+    }
+    .thumb span { font-size: 12px; color: rgba(250, 246, 240, 0.8); }
+    .badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(18, 14, 12, 0.8);
+      color: var(--gold-soft);
+      border: 1px solid var(--line);
+      font-size: 11px;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .card-body { padding: 13px; }
+    .card-body h3 { font-family: 'Amiri', serif; font-size: 20px; margin-bottom: 4px; }
+    .card-body p { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+    .card-foot {
+      padding: 0 13px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .price { color: var(--gold); font-weight: 800; font-size: 15px; }
+    .add-btn {
+      background: var(--gold-soft);
+      color: #18120e;
+      border: none;
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .modal-bg, .drawer-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      z-index: 220;
+    }
+    .modal-bg.open { display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .modal {
+      width: min(440px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .modal-banner { height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .modal-banner strong { font-family: 'Amiri', serif; font-size: 32px; color: var(--gold-soft); }
+    .modal-body { padding: 18px; }
+    .modal-body h3 { font-family: 'Amiri', serif; font-size: 25px; color: var(--gold-soft); margin-bottom: 6px; }
+    .modal-body p { font-size: 13.5px; color: var(--muted); line-height: 1.65; margin-bottom: 14px; }
+    .modal-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+
+    .drawer-bg.open { display: flex; justify-content: flex-end; }
+    .drawer {
+      width: min(380px, 100%);
+      height: 100%;
+      background: var(--surface);
+      border-right: 1px solid var(--line);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .drawer-list { flex: 1; overflow-y: auto; margin: 12px 0; }
+    .cart-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .qty-box { display: flex; align-items: center; gap: 7px; }
+    .qty-btn {
+      width: 28px; height: 28px; border-radius: 8px;
+      border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #140f0d;
+      border-top: 1px solid var(--line);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 150;
+    }
+    .bottom-bar strong { color: var(--gold-soft); }
+    .wa-btn {
+      background: var(--wa);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <div class="logo">VELLUNE<span>آيس كريم حرفي • كرواسون يومي</span></div>
+      <button class="cart-btn" onclick="openCart(true)">السلة (<span id="topCount">0</span>)</button>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" onclick="filterCat('all', this)">الكل</button>
+      <button class="tab" onclick="filterCat('flavors', this)">النكهات</button>
+      <button class="tab" onclick="filterCat('croissant', this)">الكرواسون</button>
+      <button class="tab" onclick="filterCat('boxes', this)">بوكسات الضيافة</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <small>تجربة فاخرة • الرياض</small>
+      <h1>نكهات تُصنع بشغف، وكرواسون يذوب بطبقاته.</h1>
+      <p>اضغط على أي صنف لعرض تفاصيله، وأضف طلبك للسلة ثم أرسله جاهز على واتساب بالريال السعودي.</p>
+    </section>
+
+    <div class="sec-head">
+      <h2 id="secTitle">كل الأصناف</h2>
+      <span>الأسعار بالريال السعودي</span>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <div class="bottom-bar">
+    <div>الإجمالي: <strong id="barTotal">0 SAR</strong> (<span id="barCount">0</span> صنف)</div>
+    <button class="wa-btn" onclick="openCart(true)">إتمام الطلب واتساب</button>
+  </div>
+
+  <div class="modal-bg" id="detailModal" onclick="if(event.target===this)closeModal()">
+    <div class="modal">
+      <div class="modal-banner" id="mBanner"><strong id="mTitleShort"></strong></div>
+      <div class="modal-body">
+        <h3 id="mName"></h3>
+        <p id="mDesc"></p>
+        <div class="modal-actions">
+          <span class="price" id="mPrice"></span>
+          <div style="display:flex;gap:8px;">
+            <button class="tab" onclick="closeModal()">إغلاق</button>
+            <button class="add-btn" id="mAddBtn">أضف للسلة</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-bg" id="cartDrawer" onclick="if(event.target===this)openCart(false)">
+    <aside class="drawer">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h3 style="font-family:'Amiri',serif;font-size:24px;color:var(--gold-soft);">سلة الطلب</h3>
+          <button onclick="openCart(false)" style="border:none;background:none;color:var(--text);font-size:20px;cursor:pointer;">✕</button>
+        </div>
+        <div class="drawer-list" id="cartList"></div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;font-weight:800;margin-bottom:12px;">
+          <span>المجموع</span>
+          <span id="drawerTotal" style="color:var(--gold-soft);">0 SAR</span>
+        </div>
+        <button class="wa-btn" style="width:100%;" onclick="sendWhatsApp()">أرسل الطلب على واتساب</button>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const items = [
+      { id: 1, cat: "flavors", tag: "كلاسيك", short: "فانيلا", sub: "مدغشقر الطبيعية", name: "فانيلا مدغشقر", desc: "كريمة غنية بخلاصة فانيلا مدغشقر الطبيعية وقوام مخملي ناعم.", price: 24, bg: "linear-gradient(135deg,#2d241c,#6c5742)" },
+      { id: 2, cat: "flavors", tag: "الأكثر طلبًا", short: "بستاشيو", sub: "فستق محمص", name: "بستاشيو فاخر", desc: "فستق محمص ومطحون يوميًا بنكهة مركزة وقوام كريمي متوازن.", price: 28, bg: "linear-gradient(135deg,#232e1e,#4b693c)" },
+      { id: 3, cat: "flavors", tag: "موسمي", short: "فراولة", sub: "طبيعية ومنعشة", name: "فراولة طازجة", desc: "نكهة فراولة طبيعية منعشة مع حلاوة خفيفة تليق بالصيف.", price: 25, bg: "linear-gradient(135deg,#3c1a22,#873143)" },
+      { id: 4, cat: "flavors", tag: "شرقي", short: "زعفران", sub: "لمسة ملكية", name: "زعفران ملكي", desc: "مزيج فاخر من خيوط الزعفران والهيل بلمسة سعودية راقية.", price: 29, bg: "linear-gradient(135deg,#3d2c12,#9e7329)" },
+      { id: 5, cat: "flavors", tag: "توقيعنا", short: "كراميل", sub: "مملح", name: "كراميل مملح", desc: "كراميل مطبوخ على نار هادئة مع رشة ملح بحري ناعم.", price: 27, bg: "linear-gradient(135deg,#332012,#8a5628)" },
+      { id: 6, cat: "flavors", tag: "داكن", short: "دارك شوكلت", sub: "70% كاكاو", name: "دارك شوكلت", desc: "شوكولاتة داكنة فاخرة لعشاق الطعم الغني والمرارة المتزنة.", price: 27, bg: "linear-gradient(135deg,#1c1412,#473028)" },
+      { id: 7, cat: "croissant", tag: "طازج يوميًا", short: "كرواسون", sub: "زبدة فرنسية", name: "كرواسون الزبدة الفرنسي", desc: "طبقات مورقة مقرمشة من الخارج وهشة من الداخل بزبدة فاخرة.", price: 18, bg: "linear-gradient(135deg,#3b2918,#8f693e)" },
+      { id: 8, cat: "croissant", tag: "جديد", short: "كرواسون بستاشيو", sub: "مع آيس كريم", name: "كرواسون بالبستاشيو والآيس كريم", desc: "كرواسون دافئ محشو بكريمة الفستق مع كرة آيس كريم حسب اختيارك.", price: 32, bg: "linear-gradient(135deg,#29271b,#6e653a)" },
+      { id: 9, cat: "boxes", tag: "للجمعات", short: "بوكس VELLUNE", sub: "ضيافة فاخرة", name: "بوكس الضيافة الملكي", desc: "اختيارك من 6 نكهات آيس كريم مع 4 حبات كرواسون طازجة.", price: 145, bg: "linear-gradient(135deg,#1c1614,#5c4732)" }
+    ];
+
+    let currentCat = "all";
+    const cart = {};
+
+    function filterCat(cat, btn) {
+      currentCat = cat;
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      const titles = { all: "كل الأصناف", flavors: "النكهات", croissant: "الكرواسون", boxes: "بوكسات الضيافة" };
+      document.getElementById("secTitle").textContent = titles[cat];
+      renderGrid();
+    }
+
+    function renderGrid() {
+      const list = items.filter(i => currentCat === "all" || i.cat === currentCat);
+      document.getElementById("grid").innerHTML = list.map(i => `
+        <article class="card" onclick="openDetail(${i.id})">
+          <div class="thumb" style="background:${i.bg}">
+            <span class="badge">${i.tag}</span>
+            <strong>${i.short}</strong>
+            <span>${i.sub}</span>
+          </div>
+          <div class="card-body">
+            <h3>${i.name}</h3>
+            <p>${i.desc}</p>
+          </div>
+          <div class="card-foot">
+            <span class="price">${i.price} SAR</span>
+            <button class="add-btn" onclick="event.stopPropagation(); changeQty(${i.id}, 1)">+ أضف</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openDetail(id) {
+      const item = items.find(i => i.id === id);
+      document.getElementById("mBanner").style.background = item.bg;
+      document.getElementById("mTitleShort").textContent = item.short;
+      document.getElementById("mName").textContent = item.name;
+      document.getElementById("mDesc").textContent = item.desc;
+      document.getElementById("mPrice").textContent = item.price + " SAR";
+      document.getElementById("mAddBtn").onclick = () => { changeQty(item.id, 1); closeModal(); };
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("detailModal").classList.remove("open");
+    }
+
+    function changeQty(id, delta) {
+      cart[id] = (cart[id] || 0) + delta;
+      if (cart[id] <= 0) delete cart[id];
+      updateCart();
+    }
+
+    function openCart(open) {
+      document.getElementById("cartDrawer").classList.toggle("open", open);
+      renderCart();
+    }
+
+    function renderCart() {
+      const entries = Object.entries(cart);
+      const box = document.getElementById("cartList");
+      if (!entries.length) {
+        box.innerHTML = "<p style='color:#b8aba0;padding:16px 0;'>السلة فاضية حاليًا.</p>";
+        return;
+      }
+      box.innerHTML = entries.map(([id, qty]) => {
+        const it = items.find(i => i.id === Number(id));
+        return `
+          <div class="cart-row">
+            <div>
+              <div style="font-weight:700;font-size:14px;">${it.name}</div>
+              <div style="font-size:12px;color:#b8aba0;">${it.price * qty} SAR</div>
+            </div>
+            <div class="qty-box">
+              <button class="qty-btn" onclick="changeQty(${it.id}, -1)">-</button>
+              <span>${qty}</span>
+              <button class="qty-btn" onclick="changeQty(${it.id}, 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateCart() {
+      let c = 0, t = 0;
+      for (const [id, qty] of Object.entries(cart)) {
+        const it = items.find(i => i.id === Number(id));
+        if (it) { c += qty; t += it.price * qty; }
+      }
+      document.getElementById("topCount").textContent = c;
+      document.getElementById("barCount").textContent = c;
+      document.getElementById("barTotal").textContent = t + " SAR";
+      document.getElementById("drawerTotal").textContent = t + " SAR";
+      renderCart();
+    }
+
+    function sendWhatsApp() {
+      const entries = Object.entries(cart);
+      if (!entries.length) return alert("أضف صنف واحد على الأقل.");
+      let lines = ["السلام عليكم، طلب جديد من VELLUNE:"];
+      let t = 0;
+      entries.forEach(([id, qty]) => {
+        const it = items.find(i => i.id === Number(id));
+        const sub = it.price * qty;
+        t += sub;
+        lines.push(`• ${it.name} × ${qty} = ${sub} SAR`);
+      });
+      lines.push(`المجموع: ${t} SAR`);
+      window.open(`https://wa.me/966500000000?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
+    }
+
+    renderGrid();
+    updateCart();
+  </script>
+</body>
+</html>
